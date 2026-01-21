@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Your Tour - TourEase</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <div id="navbar"></div>
+
+    <!-- Booking Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="card shadow">
+                        <div class="card-body p-4">
+                            <h2 class="text-center mb-4">Complete Your Booking</h2>
+                            <div class="alert alert-info">
+                                <h5 id="tourTitle">Tour Title</h5>
+                                <p class="mb-0" id="tourDates">Date: Loading...</p>
+                                <p class="mb-0" id="tourPrice">Price: $0.00</p>
+                            </div>
+                            
+                            <form id="bookingForm">
+                                <h5 class="mt-4 mb-3">Traveler Information</h5>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="travelerFirstName" class="form-label">First Name</label>
+                                        <input type="text" class="form-control" id="travelerFirstName" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="travelerLastName" class="form-label">Last Name</label>
+                                        <input type="text" class="form-control" id="travelerLastName" required>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="travelerEmail" class="form-label">Email</label>
+                                        <input type="email" class="form-control" id="travelerEmail" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="travelerPhone" class="form-label">Phone Number</label>
+                                        <input type="tel" class="form-control" id="travelerPhone" required>
+                                    </div>
+                                </div>
+
+                                <h5 class="mt-4 mb-3">Booking Details</h5>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="bookingDate" class="form-label">Select Date</label>
+                                        <input type="text" class="form-control" id="bookingDate" placeholder="Select date" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="travelers" class="form-label">Number of Travelers</label>
+                                        <select class="form-select" id="travelers" required>
+                                            <option value="" disabled selected>Select</option>
+                                            <option value="1">1 Traveler</option>
+                                            <option value="2">2 Travelers</option>
+                                            <option value="3">3 Travelers</option>
+                                            <option value="4">4 Travelers</option>
+                                            <option value="5">5+ Travelers</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="mb-4">
+                                    <label for="specialRequests" class="form-label">Special Requests</label>
+                                    <textarea class="form-control" id="specialRequests" rows="3" placeholder="Any special requirements or requests?"></textarea>
+                                </div>
+
+                                <h5 class="mt-4 mb-3">Payment Information</h5>
+                                <div class="mb-3">
+                                    <label for="cardName" class="form-label">Name on Card</label>
+                                    <input type="text" class="form-control" id="cardName" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="cardNumber" class="form-label">Card Number</label>
+                                    <input type="text" class="form-control" id="cardNumber" placeholder="1234 5678 9012 3456" required>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="expiryDate" class="form-label">Expiry Date</label>
+                                        <input type="text" class="form-control" id="expiryDate" placeholder="MM/YY" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="cvv" class="form-label">CVV</label>
+                                        <input type="text" class="form-control" id="cvv" placeholder="123" required>
+                                    </div>
+                                </div>
+
+                                <div class="d-grid gap-2 mt-4">
+                                    <button type="submit" class="btn btn-primary btn-lg">Complete Booking</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <div id="footer"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="../assets/js/booking.js"></script>
+    <script>
+        // Load components
+        fetch('../components/navbar.html')
+            .then(response => response.text())
+            .then(html => document.getElementById('navbar').innerHTML = html);
+            
+        fetch('../components/footer.html')
+            .then(response => response.text())
+            .then(html => document.getElementById('footer').innerHTML = html);
+    </script>
+</body>
+</html>

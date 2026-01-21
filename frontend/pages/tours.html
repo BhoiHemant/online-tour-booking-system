@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Tours - TourEase</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <div id="navbar"></div>
+
+    <!-- Tours Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row mb-4">
+                <div class="col-md-8 mx-auto text-center">
+                    <h1 class="mb-3">Discover Amazing Tours</h1>
+                    <div class="input-group mb-3">
+                        <input type="text" id="searchTours" class="form-control" placeholder="Search destinations...">
+                        <button class="btn btn-primary" type="button">Search</button>
+                    </div>
+                    <div class="filters">
+                        <button class="btn btn-outline-secondary me-2 mb-2" data-filter="all">All</button>
+                        <button class="btn btn-outline-secondary me-2 mb-2" data-filter="adventure">Adventure</button>
+                        <button class="btn btn-outline-secondary me-2 mb-2" data-filter="beach">Beach</button>
+                        <button class="btn btn-outline-secondary me-2 mb-2" data-filter="cultural">Cultural</button>
+                        <button class="btn btn-outline-secondary mb-2" data-filter="mountain">Mountain</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="toursContainer" class="row g-4">
+                <!-- Tour cards will be dynamically inserted here -->
+            </div>
+            
+            <div class="text-center mt-5">
+                <button id="loadMore" class="btn btn-outline-primary">Load More Tours</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <div id="footer"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/tours.js"></script>
+    <script>
+        // Load components
+        fetch('../components/navbar.html')
+            .then(response => response.text())
+            .then(html => document.getElementById('navbar').innerHTML = html);
+            
+        fetch('../components/footer.html')
+            .then(response => response.text())
+            .then(html => document.getElementById('footer').innerHTML = html);
+    </script>
+</body>
+</html>
